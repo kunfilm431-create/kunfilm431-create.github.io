@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>พอร์ตโฟลิโอของ Film</title>
+<meta name="description" content="พอร์ตโฟลิโอของ Film นักศึกษานวัตกรรมและคอมพิวเตอร์ มหาวิทยาลัยราชภัฏสกลนคร">
+<meta name="theme-color" content="#07070d">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="พอร์ตโฟลิโอของ Film">
+<meta property="og:description" content="นวัตกรรมและคอมพิวเตอร์ ชั้นปีที่ 1 มหาวิทยาลัยราชภัฏสกลนคร">
+<meta property="og:image" content="https://kunfilm431-create.github.io/share.jpg">
+<meta property="og:url" content="https://kunfilm431-create.github.io/">
+<link rel="canonical" href="https://kunfilm431-create.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600&family=Cinzel:wght@600;700&family=Trirong:wght@600;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#07070d;--ink:#fbf1ea;--gold:#e9bd78;--stone:#14131bf2;--soft:#b9b1bd}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--night)}
+body{margin:0;color:var(--ink);font:400 17px/1.7 Anuphan,"Noto Sans Thai",Thonburi,"Leelawadee UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:Trirong,"Noto Serif Thai",serif;font-weight:700;text-wrap:balance}
+h2{font-size:clamp(34px,4.8vw,52px);line-height:1.35}
+p{margin:0}a{color:inherit}.nb{white-space:nowrap}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:max(5vw,16px)}
+
+#stage{position:fixed;inset:0;z-index:0;background:#0b0c16 url(hero.jpg) 70% 50%/cover}
+#stage canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.2s;touch-action:pan-y;cursor:grab}
+#stage.on canvas{opacity:1}#stage canvas:active{cursor:grabbing}
+main{position:relative;z-index:1;pointer-events:none}
+main a,main button,.bio{pointer-events:auto}
+
+header{position:fixed;inset:0 0 auto;z-index:9}
+header::before{content:'';position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(#07070de0,#07070d99 55%,#07070d00);opacity:0;transition:opacity .4s}header.solid::before{opacity:1}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+header a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+header .me{font:700 22px Cinzel,serif}
+nav{display:flex;gap:clamp(16px,3vw,36px)}
+nav a{font-weight:500;background:linear-gradient(var(--gold),var(--gold)) 0 80%/0 2px no-repeat;transition:background-size .35s}
+nav a:hover,nav a[aria-current]{background-size:100% 2px}
+
+section{min-height:100svh;position:relative}
+#home{padding-top:clamp(92px,20vh,220px);min-height:135svh}
+h1{font:700 clamp(68px,11vw,144px)/1 Cinzel,serif;text-shadow:0 2px 40px #07070d99}
+.lead{font-size:clamp(18px,2vw,22px);line-height:1.6;max-width:20em;margin-top:16px;text-shadow:0 1px 14px #07070d}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{font:600 17px/1 Anuphan,sans-serif;min-height:50px;padding:0 26px;border-radius:4px;border:2px solid var(--ink);background:#07070d99;color:var(--ink);display:inline-flex;align-items:center;text-decoration:none;cursor:pointer;transition:transform .25s}
+.btn.go{background:var(--ink);color:var(--night)}
+.btn:hover{transform:translateY(-3px)}.btn:active{transform:none}
+#load{margin-top:22px;font-size:15px;min-height:26px;text-shadow:0 1px 8px #07070d}
+
+#work,#about{min-height:150svh}
+.pin{position:sticky;top:0;min-height:100svh;display:flex;align-items:center;padding-block:84px 40px;isolation:isolate}
+.pin::before{content:'';position:absolute;inset:-24svh 0;z-index:-1;-webkit-mask:linear-gradient(#0000,#000 32%,#000 68%,#0000);mask:linear-gradient(#0000,#000 32%,#000 68%,#0000)}
+h2{font-size:clamp(40px,5.4vw,72px);line-height:1.3;text-shadow:0 2px 34px #07070d}
+#work .pin{height:100svh}
+#work .pin::before{background:linear-gradient(90deg,#07070de6,#07070d99 34%,#07070d00 60%)}
+#work .wrap{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.sub{max-width:23em;margin-top:10px;text-shadow:0 1px 12px #07070d}
+.jobs{width:min(100%,430px,36vw);margin-top:30px;border-bottom:1px solid #e9bd7840}
+.jobs button{width:100%;font:inherit;color:var(--soft);text-align:left;background:none;border:0;border-top:1px solid #e9bd7840;min-height:62px;padding:12px 0;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:16px;transition:color .4s,padding .5s cubic-bezier(.2,.7,.2,1)}
+.jobs b{font:700 22px/1.5 Trirong,serif;color:var(--ink);transition:color .4s}
+.jobs button:hover{padding-left:8px}.jobs button[aria-pressed=true]{color:var(--ink);padding-block:18px}
+.jobs button[aria-pressed=true] b{color:var(--gold);font-size:28px}
+#story{max-width:26em;margin-top:18px;min-height:3.4em;text-shadow:0 1px 10px #07070d}
+
+#about .pin::before{background:linear-gradient(270deg,#07070df2,#07070dcc 38%,#07070d00 64%)}
+.bio{margin-left:auto;width:min(100%,540px)}
+.bio dl{margin:0}.bio dt{color:var(--soft);margin-top:22px}.bio dd{margin:0}
+.bio .study{font:600 clamp(23px,2.3vw,30px)/1.5 Trirong,serif}.bio .study+dd{font-size:18px}
+.coins{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.coins li{text-align:center;font-weight:600;line-height:1.45}
+.coins svg{display:block;width:100%;max-width:138px;margin:0 auto 12px;filter:drop-shadow(0 12px 18px #000a);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.coins li:hover svg{transform:rotateY(28deg) translateY(-4px)}.coins{perspective:700px}
+
+#contact{min-height:125svh;display:flex;align-items:flex-end}
+#contact .wrap{max-width:none;padding-bottom:clamp(14px,3vh,34px);padding-top:120px;text-align:center;background:linear-gradient(#07070d00,#07070dc7 44%,#07070df5)}
+.ways{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:980px;margin:8px auto 0}
+.ways>*{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;padding:12px 16px;color:var(--ink);background:none;border:0;border-left:1px solid #e9bd7850;text-decoration:none;font:inherit;cursor:pointer}
+.ways>:first-child{border-left:0}
+.ways b{color:var(--gold);font:700 clamp(24px,2.5vw,32px)/1.35 Cinzel,serif;background:linear-gradient(var(--gold),var(--gold)) 50% 100%/0 1px no-repeat;transition:background-size .5s}
+.ways>:hover b{background-size:100% 1px}.ways span{font-size:17px;overflow-wrap:anywhere;line-height:1.4}
+#said{min-height:1.7em;margin-top:6px;color:var(--soft)}
+
+@media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+ .bio,#contact .wrap,#work .pin>.wrap{animation:rise linear both;animation-timeline:view();animation-range:entry 5% entry 95%}@keyframes rise{from{opacity:.4;transform:translateY(48px)}}}}
+@media(max-width:760px){
+ #home{padding-top:84px}nav a{font-size:16px}
+ h2{font-size:38px}.pin{padding-block:76px 18px}
+ #work .pin{align-items:stretch}.pin::before{-webkit-mask:none;mask:none}#work .pin::before{background:linear-gradient(#07070d00,#07070dd9 18%,#07070d00 44%,#07070d00 55%,#07070df0 70%,#07070df0 80%,#07070d00)}
+ #work .wrap{justify-content:flex-start}.sub{margin-top:2px}
+ .jobs{margin-top:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;max-width:none;border:0}
+ .jobs button,.jobs button[aria-pressed=true]{flex-direction:column;align-items:center;justify-content:flex-start;gap:0;text-align:center;padding:10px 0;font-size:16px;line-height:1.45}.jobs button:hover{padding-left:0}
+ .jobs button[aria-pressed=true]{border-color:var(--gold)}.jobs b,.jobs button[aria-pressed=true] b{font-size:18px}
+ #story{margin:10px auto 0;text-align:center;min-height:3.4em}
+ #about .pin{align-items:flex-end}#about .pin::before{background:linear-gradient(#07070d00 36%,#07070dd9 50%,#07070df7 61%,#07070df7 80%,#07070d00)}
+ .bio{margin:0 auto}.bio dt{margin-top:10px}.bio .study{font-size:22px}.bio .study+dd{font-size:17px}.coins{gap:10px;margin-top:8px}.coins svg{max-width:92px;margin-bottom:8px}.coins li{font-size:16px}
+ #contact .wrap{padding-top:90px}.ways{grid-template-columns:minmax(0,1fr)}.ways>*{flex-direction:row;justify-content:space-between;min-height:54px;padding:6px 2px;border:0;border-top:1px solid #e9bd7850}.ways b{font-size:22px}#said{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js","three/addons/":"./lib/"}}</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><radialGradient id="au" cx=".36" cy=".28" r=".85"><stop offset="0" stop-color="#ffe9b4"/><stop offset=".35" stop-color="#e2ab55"/><stop offset=".75" stop-color="#9a6322"/><stop offset="1" stop-color="#4a2a0c"/></radialGradient><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c4"/><stop offset=".5" stop-color="#8a5519"/><stop offset="1" stop-color="#f0c06a"/></linearGradient>
+<symbol id="blank" viewBox="0 0 200 200"><path fill="url(#au)" stroke="url(#rim)" stroke-width="4" d="M101 3c30-1 56 11 74 33 16 20 23 42 21 68-2 28-15 52-36 69-19 16-40 23-64 21-28-2-52-14-69-35C11 139 3 118 5 92c2-26 14-49 34-66C57 11 77 4 101 3z"/><g fill="#5d3611"><circle cx="188.0" cy="100.0" r="2.6"/><circle cx="187.2" cy="111.5" r="2.6"/><circle cx="185.0" cy="122.8" r="2.6"/><circle cx="181.3" cy="133.7" r="2.6"/><circle cx="176.2" cy="144.0" r="2.6"/><circle cx="169.8" cy="153.6" r="2.6"/><circle cx="162.2" cy="162.2" r="2.6"/><circle cx="153.6" cy="169.8" r="2.6"/><circle cx="144.0" cy="176.2" r="2.6"/><circle cx="133.7" cy="181.3" r="2.6"/><circle cx="122.8" cy="185.0" r="2.6"/><circle cx="111.5" cy="187.2" r="2.6"/><circle cx="100.0" cy="188.0" r="2.6"/><circle cx="88.5" cy="187.2" r="2.6"/><circle cx="77.2" cy="185.0" r="2.6"/><circle cx="66.3" cy="181.3" r="2.6"/><circle cx="56.0" cy="176.2" r="2.6"/><circle cx="46.4" cy="169.8" r="2.6"/><circle cx="37.8" cy="162.2" r="2.6"/><circle cx="30.2" cy="153.6" r="2.6"/><circle cx="23.8" cy="144.0" r="2.6"/><circle cx="18.7" cy="133.7" r="2.6"/><circle cx="15.0" cy="122.8" r="2.6"/><circle cx="12.8" cy="111.5" r="2.6"/><circle cx="12.0" cy="100.0" r="2.6"/><circle cx="12.8" cy="88.5" r="2.6"/><circle cx="15.0" cy="77.2" r="2.6"/><circle cx="18.7" cy="66.3" r="2.6"/><circle cx="23.8" cy="56.0" r="2.6"/><circle cx="30.2" cy="46.4" r="2.6"/><circle cx="37.8" cy="37.8" r="2.6"/><circle cx="46.4" cy="30.2" r="2.6"/><circle cx="56.0" cy="23.8" r="2.6"/><circle cx="66.3" cy="18.7" r="2.6"/><circle cx="77.2" cy="15.0" r="2.6"/><circle cx="88.5" cy="12.8" r="2.6"/><circle cx="100.0" cy="12.0" r="2.6"/><circle cx="111.5" cy="12.8" r="2.6"/><circle cx="122.8" cy="15.0" r="2.6"/><circle cx="133.7" cy="18.7" r="2.6"/><circle cx="144.0" cy="23.8" r="2.6"/><circle cx="153.6" cy="30.2" r="2.6"/><circle cx="162.2" cy="37.8" r="2.6"/><circle cx="169.8" cy="46.4" r="2.6"/><circle cx="176.2" cy="56.0" r="2.6"/><circle cx="181.3" cy="66.3" r="2.6"/><circle cx="185.0" cy="77.2" r="2.6"/><circle cx="187.2" cy="88.5" r="2.6"/></g></symbol></defs></svg>
+<div id="stage"></div>
+<header id="top"><div class="wrap"><a class="me" href="#home">FILM</a>
+<nav aria-label="เมนูหลัก"><a href="#work">ผลงาน</a><a href="#about">เกี่ยวกับ</a><a href="#contact">ติดต่อ</a></nav></div></header>
+<main>
+<section id="home"><div class="wrap">
+ <h1>FILM</h1>
+ <p class="lead">เรียนด้านนวัตกรรมและคอมพิวเตอร์ ที่นี่คือที่เก็บสิ่งที่กำลัง<span class="nb">เรียนรู้</span> และงานที่กำลังจะสร้าง</p>
+ <div class="acts"><a class="btn go" href="#work">ดูผลงาน</a><button class="btn" id="spread" type="button">สยายปีก</button></div>
+ <p id="load" role="status">กำลังโหลดฉาก 3D</p>
+</div></section>
+
+<section id="work"><div class="pin">
+ <div class="wrap"><h2>ภารกิจที่รออยู่</h2><p class="sub">ยังไม่มีโปรเจกต์ให้ดูตอนนี้ โถแต่ละใบคือที่ว่างของงานหนึ่งชิ้น เลือกเพื่อหมุนแท่นบูชา</p>
+ <div class="jobs">
+  <button type="button" id="job-ship" aria-pressed="true"><b>ภารกิจที่ 1</b>เรือออกทะเล</button>
+  <button type="button" id="job-owl" aria-pressed="false"><b>ภารกิจที่ 2</b>นกฮูกอะธีนา</button>
+  <button type="button" id="job-helm" aria-pressed="false"><b>ภารกิจที่ 3</b>หมวกนักรบ</button></div>
+ <p id="story" aria-live="polite">รอออกเดินทาง โปรเจกต์แรกจะมาอยู่ตรงนี้</p></div>
+</div></section>
+
+<section id="about"><div class="pin"><div class="wrap"><div class="bio">
+ <h2>จารึกประวัติ</h2>
+ <dl>
+  <dt>Film กำลังเรียน</dt><dd class="study">นวัตกรรมและคอมพิวเตอร์ ชั้นปีที่ 1</dd><dd>มหาวิทยาลัยราชภัฏสกลนคร</dd>
+  <dt>ทักษะ</dt><dd><ul class="coins">
+   <li><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#blank"/><g transform="translate(-28 31) scale(.27)"><path fill="#2b1406" d="M262 226C268 66 452 8 590 84c98 58 122 190 88 330l-44-22c18-112 4-208-70-254-88-50-222-36-246 92z"/><path stroke="#f3c675" stroke-width="5" d="M290 190l36 14M306 142l34 24M338 102l28 32M382 76l18 38M432 62l6 42M486 62l-6 42M540 78l-20 38M590 108l-32 32M630 154l-38 22M654 208l-42 12M668 266l-44 2M670 324l-42-6M664 378l-40-16"/><path fill="#2b1406" d="M312 268c-4-88 60-146 142-142 88 6 130 70 124 160 0 54 22 98 56 132l-108 34c-28-34-46-50-70-62l-28 98-82-16 22-108-36 4-14-46z"/><path fill="#f3c675" d="M342 300c30-34 66-36 98-6-24 32-60 40-88 28z"/><circle cx="392" cy="300" r="11" fill="#2b1406"/><path fill="none" stroke="#f3c675" stroke-width="6" d="M330 262c40-34 92-36 134 0M470 366c30 8 66 2 96-14M344 456l74 14M520 430c26 0 52-6 78-18"/><path fill="none" stroke="#f3c675" stroke-width="5" d="M494 196c30 6 44 30 34 56-12 20-40 16-42-6 2-14 20-16 24-4"/></g></svg>เล่นเกม</li>
+   <li><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#blank"/><g transform="translate(-73 1) scale(.54)"><g><path fill="#2b1406" d="M262 70q58 28 116 0 26 40 12 84 34 60-4 128-24 34-66 38-42-4-66-38-38-68-4-128-14-44 12-84z"/><circle cx="291" cy="124" r="30" fill="#f3c675"/><circle cx="349" cy="124" r="30" fill="#f3c675"/><circle cx="291" cy="124" r="20" fill="#ffe6ae"/><circle cx="349" cy="124" r="20" fill="#ffe6ae"/><circle cx="291" cy="124" r="11" fill="#2b1406"/><circle cx="349" cy="124" r="11" fill="#2b1406"/><path fill="#f3c675" d="M320 134l11 22-11 18-11-18z"/><path fill="none" stroke="#f3c675" stroke-width="5" d="M250 176q-16 60 22 116M390 176q16 60-22 116M290 200q10 12 20 0 10 12 20 0 10 12 20 0M286 228q11 12 22 0 12 12 24 0 11 12 22 0M292 256q9 12 18 0 10 12 20 0 9 12 18 0"/></g></g></svg>อ่านเกมและวิเคราะห์</li>
+   <li><svg viewBox="0 0 200 200" aria-hidden="true"><use href="#blank"/><g stroke="#2b1406" stroke-width="3.4" stroke-linecap="round"><path d="M100 100L162.0 100.0"/><path d="M100 100L171.5 119.2"/><path d="M100 100L153.7 131.0"/><path d="M100 100L152.3 152.3"/><path d="M100 100L131.0 153.7"/><path d="M100 100L119.2 171.5"/><path d="M100 100L100.0 162.0"/><path d="M100 100L80.8 171.5"/><path d="M100 100L69.0 153.7"/><path d="M100 100L47.7 152.3"/><path d="M100 100L46.3 131.0"/><path d="M100 100L28.5 119.2"/><path d="M100 100L38.0 100.0"/><path d="M100 100L28.5 80.8"/><path d="M100 100L46.3 69.0"/><path d="M100 100L47.7 47.7"/><path d="M100 100L69.0 46.3"/><path d="M100 100L80.8 28.5"/><path d="M100 100L100.0 38.0"/><path d="M100 100L119.2 28.5"/><path d="M100 100L131.0 46.3"/><path d="M100 100L152.3 47.7"/><path d="M100 100L153.7 69.0"/><path d="M100 100L171.5 80.8"/></g><path fill="#c98f3a" stroke="#2b1406" stroke-width="5" d="M46 100q54-50 108 0-54 50-108 0z"/><circle cx="100" cy="100" r="21" fill="#2b1406"/><path fill="#ffe6ae" d="M100 84q2 14 16 16-14 2-16 16-2-14-16-16 14-2 16-16z"/></svg>ใช้ AI ได้ดี</li></ul></dd>
+ </dl>
+</div></div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+ <h2>ติดต่อ</h2>
+ <div class="ways">
+  <a href="https://www.facebook.com/FilmYutthana" rel="noopener"><b>Facebook</b><span>FilmYutthana</span></a>
+  <a href="https://www.instagram.com/film2007na/" rel="noopener"><b>Instagram</b><span>film2007na</span></a>
+  <button type="button" id="line"><b>LINE</b><span id="line-id">1662007filmkung</span></button>
+ </div><p id="said" role="status">แตะ LINE เพื่อคัดลอก ID</p>
+</div></section>
+</main>
+<script>
+{
+ const $=i=>document.getElementById(i);
+ $('line').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('1662007filmkung');$('said').textContent='คัดลอก LINE ID แล้ว ไปวางในช่องเพิ่มเพื่อนได้เลย'}catch{getSelection().selectAllChildren($('line-id'));$('said').textContent='เลือก LINE ID ไว้ให้แล้ว กดคัดลอกได้เลย'}});
+ const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>document.querySelector(a.hash));
+ const bar=()=>{$('top').classList.toggle('solid',scrollY>innerHeight*.6);let k=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.5)k=i});links.forEach((a,i)=>i==k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+ addEventListener('scroll',bar,{passive:true});bar();
+}
+</script>
+<script type="module" src="scene.js" onerror="document.getElementById('load').textContent='โหลดฉาก 3D ไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง'"></script>
+</body>
+</html>

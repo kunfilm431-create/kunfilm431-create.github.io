@@ -1,0 +1,55 @@
+{
+  "enabledPlugins": {
+    "i-have-adhd@i-have-adhd": true,
+    "unslop@heydamir": true,
+    "obsidian@obsidian-skills": true,
+    "marketing-skills@marketingskills": true,
+    "brag@brag": true,
+    "understand-anything@understand-anything": true,
+    "planning-with-files@planning-with-files": true
+  },
+  "extraKnownMarketplaces": {
+    "i-have-adhd": {
+      "source": {
+        "source": "github",
+        "repo": "ayghri/i-have-adhd"
+      }
+    },
+    "heydamir": {
+      "source": {
+        "source": "github",
+        "repo": "heydamir/unslop"
+      }
+    },
+    "obsidian-skills": {
+      "source": {
+        "source": "github",
+        "repo": "obsidianmd/obsidian-skills"
+      }
+    },
+    "marketingskills": {
+      "source": {
+        "source": "github",
+        "repo": "coreyhaines31/marketingskills"
+      }
+    },
+    "brag": {
+      "source": {
+        "source": "github",
+        "repo": "latent-spaces/brag"
+      }
+    },
+    "understand-anything": {
+      "source": {
+        "source": "github",
+        "repo": "KnowifyLab/Understand-Anything"
+      }
+    },
+    "planning-with-files": {
+      "source": {
+        "source": "github",
+        "repo": "OthmanAdi/planning-with-files"
+      }
+    }
+  }
+}
